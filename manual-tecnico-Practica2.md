@@ -112,9 +112,6 @@ La aplicación implementa una **arquitectura híbrida cloud** utilizando servici
 ### 3.2 Instancias de Azure Virtual Machines
 
 #### VM 1 - Servidor Node.js
-![Azure VM - Node.js](./images/vm-nodejs.png)
-
-*Máquina virtual con servidor backend Node.js + Express*
 
 **Especificaciones:**
 - **Tamaño:** Standard B1s (2 vCPUs, 4 GB RAM)
@@ -125,9 +122,6 @@ La aplicación implementa una **arquitectura híbrida cloud** utilizando servici
 ---
 
 #### VM 2 - Servidor Python
-![Azure VM - Node.js](./images/vm-nodejs.png)
-
-*Máquina virtual con servidor backend Node.js + Express*
 
 **Especificaciones:**
 - **Tamaño:** Standard B1s (2 vCPUs, 4 GB RAM)
@@ -152,9 +146,6 @@ La aplicación implementa una **arquitectura híbrida cloud** utilizando servici
 ---
 
 #### Backend Pools
-![Azure Load Balancer - Backend Pools](./images/load-balancer-pools.png)
-
-*Configuración de los pools de backend con las 2 VMs*
 
 **Pools Configurados:**
 - **Backend Pool 1:** VM Node.js (puerto 3000)
@@ -163,9 +154,6 @@ La aplicación implementa una **arquitectura híbrida cloud** utilizando servici
 ---
 
 #### Health Probes
-![Azure Load Balancer - Health Probes](./images/load-balancer-probes.png)
-
-*Configuración de health probes para monitoreo de VMs*
 
 **Health Probes:**
 - **Protocolo:** HTTP
@@ -204,9 +192,6 @@ La aplicación implementa una **arquitectura híbrida cloud** utilizando servici
 ---
 
 #### APIs Configuradas
-![API Management - APIs](./images/api-management-apis.png)
-
-*Lista de APIs configuradas para las Azure Functions*
 
 **APIs Expuestas:**
 1. **Profile API:** `/api/profile/*`
