@@ -1,5 +1,5 @@
 # Manual Técnico - Práctica 2
-## Aplicación de Recetas de Cocina con Microsoft Azure
+## RecipeBoxCloud
 
 ---
 
