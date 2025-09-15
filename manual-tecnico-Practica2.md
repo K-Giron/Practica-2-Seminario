@@ -22,6 +22,8 @@
 
 La aplicación implementa una **arquitectura híbrida cloud** utilizando servicios de **Microsoft Azure** para la infraestructura principal y **Amazon Web Services (AWS)** para la base de datos, siguiendo un patrón de **microservicios** con balanceador de carga para alta disponibilidad.
 
+![Arquitectura](./Imagenes/Arquitectura.png)
+
 ### 2.2 Componentes de la Arquitectura
 
 #### **Frontend (Cliente Web)**
