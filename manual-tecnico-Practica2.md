@@ -37,8 +37,8 @@ La aplicación implementa una **arquitectura híbrida cloud** utilizando servici
   - Upload de imágenes de perfil
 
 #### **Backend (Servidores de Aplicación)**
-- **Servidor 1:** Node.js + Express (Azure VM)
-- **Servidor 2:** Node.js + Express (Azure VM)
+- **Servidor 1:** Node.js (Azure VM)
+- **Servidor 2:** Node.js (Azure VM)
 - **Balanceador:** Azure Load Balancer
 - **Funcionalidades:**
   - APIs REST para CRUD de usuarios y recetas
