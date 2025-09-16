@@ -17,10 +17,11 @@ const Login = () => {
     setSuccess('');
     try {
       const res = await api.post('/auth/login', { username, password });
-      // Si el backend devuelve un token, guárdalo en localStorage
-      if (res.data.token) {
-        localStorage.setItem('token', res.data.token);
+      // Si el backend devuelve ok:true, el login es exitoso
+      if (res.data.ok) {
         setSuccess('¡Inicio de sesión exitoso!');
+        // Puedes guardar el usuario en localStorage si lo deseas
+        localStorage.setItem('user', JSON.stringify(res.data.user));
         // Redireccionar si lo deseas
       } else {
         setError('Credenciales incorrectas');

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import api from '../services/api';
+import { uploadProfileImage } from '../services/azureImageUpload';
 import { TextField, Button, Box, Typography, Paper, Input } from '@mui/material';
 import { Link } from 'react-router-dom';
 
@@ -22,14 +23,17 @@ const Register = () => {
       return;
     }
     try {
-      const formData = new FormData();
-      formData.append('username', username);
-      formData.append('email', email);
-      formData.append('password', password);
-      if (profileImage) formData.append('profile_img', profileImage);
-      const res = await api.post('/auth/register', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' }
-      });
+      let profile_img_url = '';
+      if (profileImage) {
+        profile_img_url = await uploadProfileImage(profileImage);
+      }
+      const body = {
+        username,
+        email,
+        password,
+        profile_img: profile_img_url
+      };
+      const res = await api.post('/auth/register', body);
       setSuccess('Usuario registrado correctamente');
       setUsername('');
       setEmail('');
