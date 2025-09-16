@@ -3,9 +3,10 @@ import axios from 'axios';
 // Reemplaza esta URL por la de tu Azure Function para subir imágenes
 const AZURE_FUNCTION_URL = 'https://apimanagementg21.azure-api.net/func-recetas-g21/uploadProfileImage';
 
-export async function uploadProfileImage(file) {
+export async function uploadProfileImage(file, username) {
   const formData = new FormData();
   formData.append('image', file);
+  formData.append('username', username);
   try {
     const res = await axios.post(AZURE_FUNCTION_URL, formData, {
       headers: {

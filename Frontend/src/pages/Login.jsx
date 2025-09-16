@@ -1,6 +1,7 @@
 
 import React, { useState } from 'react';
 import { TextField, Button, Box, Typography, Paper, Alert } from '@mui/material';
+import { Link } from 'react-router-dom';
 import api from '../services/api';
 
 const Login = () => {
@@ -37,7 +38,7 @@ const Login = () => {
         </Typography>
         {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
         {success && <Alert severity="success" sx={{ mb: 2 }}>{success}</Alert>}
-        <form onSubmit={handleSubmit}>
+  <form onSubmit={handleSubmit}>
           <TextField
             label="Nombre de usuario"
             variant="outlined"
@@ -59,6 +60,9 @@ const Login = () => {
           />
           <Button type="submit" variant="contained" color="primary" fullWidth sx={{ mt: 2 }}>
             Ingresar
+          </Button>
+          <Button component={Link} to="/" variant="text" color="primary" fullWidth sx={{ mt: 1 }}>
+            Regresar
           </Button>
         </form>
       </Paper>

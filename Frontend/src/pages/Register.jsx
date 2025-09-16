@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { TextField, Button, Box, Typography, Paper, Input, Alert } from '@mui/material';
 import api from '../services/api';
-import { uploadProfileImage } from '../services/azureImageUpload';
+import { TextField, Button, Box, Typography, Paper, Input } from '@mui/material';
+import { Link } from 'react-router-dom';
 
 const Register = () => {
   const [username, setUsername] = useState('');
@@ -9,6 +9,7 @@ const Register = () => {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [profileImage, setProfileImage] = useState(null);
+
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
@@ -21,34 +22,41 @@ const Register = () => {
       return;
     }
     try {
-      let profileImgUrl = '';
-      if (profileImage) {
-        profileImgUrl = await uploadProfileImage(profileImage);
-      }
-      const res = await api.post('/auth/register', {
-        username,
-        email,
-        password,
-        profile_img: profileImgUrl,
+      const formData = new FormData();
+      formData.append('username', username);
+      formData.append('email', email);
+      formData.append('password', password);
+      if (profileImage) formData.append('profile_img', profileImage);
+      const res = await api.post('/auth/register', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
       });
-      if (res.data.ok) {
-        setSuccess('¡Registro exitoso!');
-      } else {
-        setError(res.data.message || 'Error al registrar');
-      }
+      setSuccess('Usuario registrado correctamente');
+      setUsername('');
+      setEmail('');
+      setPassword('');
+      setConfirmPassword('');
+      setProfileImage(null);
     } catch (err) {
-      setError('Error al registrar');
+      setError(err.response?.data?.message || 'Error al registrar usuario');
     }
   };
 
   return (
     <Box display="flex" justifyContent="center" alignItems="center" minHeight="60vh">
-      <Paper elevation={3} sx={{ padding: 4, maxWidth: 400 }}>
+      <Paper elevation={3} sx={{ padding: 4, maxWidth: 400, mt: 10 }}>
+        {error && (
+          <Box mb={2} bgcolor="#ffebee" color="#c62828" p={2} borderRadius={2}>
+            <Typography variant="body1">{error}</Typography>
+          </Box>
+        )}
+        {success && (
+          <Box mb={2} bgcolor="#e8f5e9" color="#2e7d32" p={2} borderRadius={2}>
+            <Typography variant="body1">{success}</Typography>
+          </Box>
+        )}
         <Typography variant="h5" align="center" gutterBottom>
           Registro de Usuario
         </Typography>
-        {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
-        {success && <Alert severity="success" sx={{ mb: 2 }}>{success}</Alert>}
         <form onSubmit={handleSubmit}>
           <TextField
             label="Nombre de usuario"
@@ -101,6 +109,9 @@ const Register = () => {
           </Box>
           <Button type="submit" variant="contained" color="primary" fullWidth>
             Registrarse
+          </Button>
+          <Button component={Link} to="/" variant="text" color="primary" fullWidth sx={{ mt: 1 }}>
+            Regresar
           </Button>
         </form>
       </Paper>

@@ -1,7 +1,7 @@
 import axios from 'axios';
 
-// Cambia la URL base por la IP de tu VM y el puerto correcto
-const API_BASE_URL = 'http://135.119.173.42:3000/api';
+// Cambia la URL base por la de tu backend local
+const API_BASE_URL = 'http://localhost:3000/api';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
