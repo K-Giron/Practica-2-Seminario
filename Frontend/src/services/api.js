@@ -1,7 +1,7 @@
 import axios from 'axios';
 
-// Usando proxy de Vite - las peticiones a /api se redirigirán a localhost:3000
-const API_BASE_URL = '/api';
+// Usar la IP pública de la VM1 para el backend
+const API_BASE_URL = 'http://135.119.173.42:3000/api';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
