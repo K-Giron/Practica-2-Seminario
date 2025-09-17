@@ -86,7 +86,7 @@ La aplicación implementa una **arquitectura híbrida cloud** utilizando servici
 ### 3.1 Azure Blob Storage Containers
 
 #### Container para Web Estática
-![Azure Blob - Web Estática](./images/blob-static-web.png)
+![Azure Blob - Web Estática](./Imagenes/blob1.jpeg)
 
 *Configuración del container para hosting de la aplicación web estática*
 
@@ -98,7 +98,7 @@ La aplicación implementa una **arquitectura híbrida cloud** utilizando servici
 ---
 
 #### Container para Imágenes de Perfil
-![Azure Blob - Imágenes de Perfil](./images/blob-profile-images.png)
+![Azure Blob - Imágenes de Perfil](./Imagenes/blob2.jpeg)
 
 *Container público para almacenamiento de imágenes de perfil de usuarios*
 
@@ -129,12 +129,14 @@ La aplicación implementa una **arquitectura híbrida cloud** utilizando servici
 - **Puertos Abiertos:** 22 (SSH), 80 (HTTP), 3000 (Node.js)
 - **IP Pública:** [Dirección IP]
 
+![Azure-VMachines](./Imagenes/vmachines.jpeg)
+
 ---
 
 ### 3.3 Azure Load Balancer
 
 #### Configuración del Load Balancer
-![Azure Load Balancer - Overview](./images/load-balancer-overview.png)
+![Azure Load Balancer - Overview](./Imagenes/balanceador.jpeg)
 
 *Vista general del balanceador de carga configurado*
 
@@ -166,7 +168,7 @@ La aplicación implementa una **arquitectura híbrida cloud** utilizando servici
 ### 3.4 Azure Functions
 
 #### Lista de Funciones Creadas
-![Azure Functions - Overview](./images/functions-overview.png)
+![Azure Functions - Overview](./Imagenes/funciones.jpeg)
 
 *Vista general de las 3 funciones serverless implementadas*
 
@@ -180,15 +182,9 @@ La aplicación implementa una **arquitectura híbrida cloud** utilizando servici
 ### 3.5 Azure API Management
 
 #### Vista General de API Management
-![API Management - Overview](./images/api-management-overview.png)
+![API Management - Overview](./Imagenes/apimg.jpeg)
 
 *Configuración general del servicio API Management*
-
-**Configuración:**
-- **Tier:** Developer
-- **Gateway URL:** [https://api-recipes.azure-api.net]
-- **Publisher:** [Nombre del Equipo]
-
 ---
 
 #### APIs Configuradas
