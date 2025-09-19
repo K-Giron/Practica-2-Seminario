@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // Usar la IP pública de la VM1 para el backend
-const API_BASE_URL = 'http://135.119.173.42:3000/api';
+const API_BASE_URL = 'https://68.220.226.208/api';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
